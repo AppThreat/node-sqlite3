@@ -32,8 +32,8 @@ loading, which is arbitrary code execution **by design**.
 
 ## Vendored-SQLite CVE response
 
-The amalgamation is pinned (`deps/sqlite-amalgamation-3530400`, SQLite
-3.53.4) and the package inherits its CVEs. When a SQLite CVE is
+The amalgamation is pinned (`deps/sqlite-amalgamation-3540000`, SQLite
+3.54.0) and the package inherits its CVEs. When a SQLite CVE is
 published:
 
 1. the maintainers assess whether the vulnerable code is reachable in
