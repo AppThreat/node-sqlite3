@@ -104,8 +104,8 @@ policy; `{ deny: true }` disables loading **permanently** for the
 connection (it cannot be re-enabled).
 
 The SQL function `load_extension()` is unreachable: on the vendored
-SQLite 3.53.4 (verified by probe, not citation) it is off by default —
-and in 3.53.4 `SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION` maps to the C-API
+SQLite 3.54.0 (verified by probe, not citation) it is off by default —
+and in 3.54.0 `SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION` maps to the C-API
 flag only, with a separate flag gating the SQL function — and the
 package explicitly sets the C-API flag to 0 at open time (belt and
 braces for source builds compiled with `SQLITE_ENABLE_LOAD_EXTENSION`).
@@ -189,7 +189,7 @@ symbol, so the addon cannot link against it (verified:
 `nm -D libsqlcipher.so | grep -c sqlite3session_create` → `0`). The
 SQLite base version matters too: this package exports extended result
 codes introduced in SQLite 3.53, so SQLCipher must be built on 3.53 or
-newer — 4.18.0 is built on 3.53.4, the same amalgamation vendored here.
+newer — 4.18.0 is built on 3.54.0, the same amalgamation vendored here.
 
 So build SQLCipher yourself, with the session extension enabled:
 
@@ -253,8 +253,8 @@ packaged-ASAR job, so it is not a per-push gate).
 
 ## Vendored SQLite and CVE policy
 
-The vendored amalgamation is pinned: `deps/sqlite-amalgamation-3530400`
-(SQLite **3.53.4**, `sqlite_version%: '3530400'` in
+The vendored amalgamation is pinned: `deps/sqlite-amalgamation-3540000`
+(SQLite **3.54.0**, `sqlite_version%: '3540000'` in
 `deps/common-sqlite.gypi`). The package therefore **inherits SQLite's
 CVEs**: a vulnerability in the amalgamation is a vulnerability in every
 build of this package until the amalgamation is bumped. Bumps are
